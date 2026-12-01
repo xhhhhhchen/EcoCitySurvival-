@@ -42,8 +42,8 @@ export interface DevelopProject {
   collaborationBonus: string;
   bonus: ProjectBonus;
   task: string;
-  suggestedAnswers: string;
-  climateConnection: string;
+  suggestedAnswers?: string;
+  climateConnection?: string;
 }
 
 export interface ActivityEntry {

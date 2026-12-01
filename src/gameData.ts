@@ -25,10 +25,7 @@ export const gameData = {
       bonus: { type: "resource", resource: "Energy", amount: 1 },
       task:
         "Collaborate with the Energy Crisis Team and name five places where solar panels can be installed. Energy crisis team members may collaborate with members from any group.",
-      suggestedAnswers:
-        "School rooftops, HDB rooftops, shopping malls, factories, and bus shelters.",
-      climateConnection:
-        "Solar panels convert sunlight into electricity without directly releasing greenhouse gases during operation. This helps reduce our reliance on non-renewable energy sources.",
+     
     },
     {
       id: "D02",
@@ -39,10 +36,7 @@ export const gameData = {
       bonus: { type: "randomResource" },
       task:
         "Find one member from the Urbanization Crisis Team and explain how green spaces help absorb rainwater. Urbanization crisis team members may collaborate with members from any other group.",
-      suggestedAnswers:
-        "Soil absorbs some rainwater, while trees and plants help slow the flow of rainwater into drains.",
-      climateConnection:
-        "Green spaces help absorb rainwater, reduce urban heat, and provide habitats for wildlife. They can also make neighbourhoods more comfortable during hot weather.",
+  
     },
     {
       id: "D03",
@@ -54,10 +48,7 @@ export const gameData = {
       bonus: { type: "nextExploreRandom" },
       task:
         "Work with a member of the Waste Management Crisis Team to identify three ways to reduce waste at school.",
-      suggestedAnswers:
-        "Bring a reusable water bottle, use both sides of paper, repair or reuse items, donate usable items, and avoid taking more food than needed.",
-      climateConnection:
-        "Reducing and reusing waste saves materials and energy, reduces pollution, and can lower greenhouse gas emissions from manufacturing and waste disposal.",
+
     },
     {
       id: "D04",
@@ -69,9 +60,7 @@ export const gameData = {
       bonus: { type: "forcedTradeNextClear" },
       task:
         "Work with a member of the Transport Crisis Team to name three ways students can travel to school more sustainably.",
-      suggestedAnswers: "Take public transport, walk, cycle, or carpool.",
-      climateConnection:
-        "Public transport and shared journeys can reduce energy use and greenhouse gas emissions per passenger compared with travelling alone in a private car.",
+
     },
     {
       id: "D05",
@@ -82,10 +71,7 @@ export const gameData = {
       bonus: { type: "resource", resource: "Food", amount: 1 },
       task:
         "Work with a member of the Waste Management Crisis Team to name two ways to prevent food waste.",
-      suggestedAnswers:
-        "Order only what you can finish, store food properly, share safe surplus food, and use leftovers.",
-      climateConnection:
-        "Preventing food waste saves the water, energy, and land used to produce food. It can also reduce methane emissions when food waste would otherwise decompose in landfills.",
+
     },
     {
       id: "D06",
@@ -96,10 +82,6 @@ export const gameData = {
       bonus: { type: "resource", resource: "Water", amount: 1 },
       task:
         "Collaborate with the Water Crisis Team to name two ways Singapore can ensure a reliable water supply.",
-      suggestedAnswers:
-        "NEWater, desalination, collecting rainwater, and importing water.",
-      climateConnection:
-        "Recycling used water and developing diverse water sources help Singapore strengthen water security, especially during dry periods.",
     },
   ],
   projectOffersByCity: [

@@ -21,10 +21,11 @@ to `.env.local` and set `VITE_SUPABASE_URL` and `VITE_SUPABASE_KEY`.
    leaders can change resources, claim Explore rewards and verify only their
    assigned city.
 4. On the Final Crisis tab, the facilitator can activate the Flood Emergency and
-   The End of the World. Flood losses apply once to every city; the second
-   emergency requires at least one of every resource and is enforced during
-   explanation approval. Group leaders receive a dismissible alert while an
-   emergency is active.
+   The End of the World. Flood losses apply once to every city: 2 Water, or
+   exactly 2 cards from highest-stock resource categories if Water is insufficient
+   (limited by total inventory). The second emergency requires at least one of
+   every resource and is enforced during explanation approval. Group leaders
+   receive a dismissible alert while an emergency is active.
 5. The Explore tab offers two crisis-matched Develop Cards to each city. A group
    can complete one project; costs, effects and confirmed collaboration bonuses
    are applied, with delayed bonuses tracked for later use.

@@ -1055,29 +1055,39 @@ function App() {
       if (emergencies.floodActive === active) return false;
 
       if (active && !emergencies.floodApplied) {
-        emergencies.floodLosses = draft.cities.map((city, cityIndex) => {
-          let resource: Resource;
-          let amount: number;
+        emergencies.floodLosses = draft.cities.flatMap((city, cityIndex) => {
+          const losses: Array<{ city: number; resource: Resource; amount: number }> = [];
           if (city.stock.Water >= 2) {
-            resource = "Water";
-            amount = 2;
+            city.stock.Water -= 2;
+            losses.push({ city: cityIndex, resource: "Water", amount: 2 });
           } else {
-            resource = gameData.R.reduce(
-              (highest, current) =>
-                city.stock[current] > city.stock[highest] ? current : highest,
-              gameData.R[0],
-            );
-            amount = Math.min(2, city.stock[resource]);
+            let remaining = 2;
+            const resourcesByStock = gameData.R
+              .map((resource, order) => ({
+                resource,
+                amount: city.stock[resource],
+                order,
+              }))
+              .filter((entry) => entry.amount > 0)
+              .sort((first, second) => second.amount - first.amount || first.order - second.order);
+
+            for (const entry of resourcesByStock) {
+              const amount = Math.min(remaining, entry.amount);
+              city.stock[entry.resource] -= amount;
+              losses.push({ city: cityIndex, resource: entry.resource, amount });
+              remaining -= amount;
+              if (remaining === 0) break;
+            }
           }
 
-          city.stock[resource] -= amount;
+          const lossSummary = losses.map(({ amount, resource }) => `${amount} ${resource}`).join(" + ");
           recordActivity(
             draft,
-            amount > 0
-              ? `Flood Emergency: ${city.name} lost ${amount} ${resource}`
+            lossSummary
+              ? `Flood Emergency: ${city.name} lost ${lossSummary}`
               : `Flood Emergency: ${city.name} had no resources to lose`,
           );
-          return { city: cityIndex, resource, amount };
+          return losses;
         });
         emergencies.floodApplied = true;
       }
@@ -1220,10 +1230,10 @@ function App() {
     room?.role === "group_leader" && room.city !== null
       ? game.cities[room.city]
       : undefined;
-  const leaderFloodLoss =
+  const leaderFloodLosses =
     room?.role === "group_leader" && room.city !== null
-      ? emergencies.floodLosses.find((loss) => loss.city === room.city)
-      : undefined;
+      ? emergencies.floodLosses.filter((loss) => loss.city === room.city)
+      : [];
   const isEmergencyPopupVisible =
     room?.role === "group_leader" &&
     activeEmergencySignature !== "" &&
@@ -1793,15 +1803,21 @@ function App() {
               <article className="emergency-message">
                 <h3>Emergency 1: Flood Emergency</h3>
                 <p>
-                  Severe flooding has put water resources at risk. Cities lose 2 Water; if
-                  they do not have enough, they lose up to 2 cards from their highest-stock
-                  resource instead.
+                  Severe flooding has put water resources at risk. Cities lose 2 Water. If
+                  they have less than 2 Water, cards are deducted from the highest-stock
+                  resource categories until exactly 2 cards are removed, if available.
                 </p>
-                {leaderFloodLoss && (
+                {emergencies.floodApplied && (
                   <p className="notice">
-                    {leaderFloodLoss.amount > 0
-                      ? `${leaderCity.name} lost ${leaderFloodLoss.amount} ${leaderFloodLoss.resource}.`
-                      : `${leaderCity.name} had no resources available to lose.`}
+                    {leaderFloodLosses.length > 0
+                      ? `${leaderCity.name} lost ${leaderFloodLosses
+                          .map((loss) => `${loss.amount} ${loss.resource}`)
+                          .join(" + ")}${
+                          leaderFloodLosses.reduce((total, loss) => total + loss.amount, 0) < 2
+                            ? " because fewer than 2 cards were available."
+                            : "."
+                        }`
+                      : `${leaderCity.name} had no resource cards available to lose.`}
                   </p>
                 )}
               </article>
@@ -2358,8 +2374,7 @@ function DevelopCards({
               <p><b>Effect:</b> Gain {resourceSummary(project.reward)}.</p>
               <p><b>Collaboration bonus:</b> {project.collaborationBonus}</p>
               <p><b>Task:</b> {project.task}</p>
-              <p><b>Suggested answers:</b> {project.suggestedAnswers}</p>
-              <p><b>Climate connection:</b> {project.climateConnection}</p>
+    
 
               {city.pendingExploreBonus && project.bonus.type === "nextExploreRandom" && (
                 <p className="notice">
