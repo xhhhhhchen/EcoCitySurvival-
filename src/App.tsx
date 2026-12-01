@@ -1341,9 +1341,7 @@ function App() {
                       ? "Clear 1"
                       : phase === "haze2"
                         ? "Haze 2"
-                        : phase === "clear2"
-                          ? "Clear 2"
-                          : "Final"}
+                        : "Final"}
                 </button>
               ))}
             </div>
